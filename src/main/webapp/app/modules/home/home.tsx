@@ -1,99 +1,92 @@
 import './home.scss';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Translate } from 'react-jhipster';
-import { Alert, Col, Row } from 'reactstrap';
+import { Row, Col, Container } from 'reactstrap';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faStar } from '@fortawesome/free-solid-svg-icons';
+import axios from 'axios';
 
 import { useAppSelector } from 'app/config/store';
 
 export const Home = () => {
   const account = useAppSelector(state => state.authentication.account);
+  const [skills, setSkills] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (account?.login) {
+      fetchSkills();
+    }
+  }, [account]);
+
+  const fetchSkills = async () => {
+    try {
+      // Fetch skills (assuming we want all skills for the default course for now)
+      // Ideally we should fetch the user's current course first
+      const res = await axios.get('/api/skills');
+      setSkills(res.data);
+      setLoading(false);
+    } catch (error) {
+      console.error('Error fetching skills', error);
+      setLoading(false);
+    }
+  };
+
+  if (!account?.login) {
+    return (
+      <div className="landing-page text-center mt-5">
+        <h1 className="display-3 fw-bold text-success mb-4">Learn English for Free</h1>
+        <p className="lead mb-5">The fun, effective, and free way to learn a language.</p>
+        <Link to="/login" className="btn btn-success btn-lg px-5 py-3 fw-bold rounded-pill mx-2">
+          GET STARTED
+        </Link>
+        <Link to="/login" className="btn btn-outline-secondary btn-lg px-5 py-3 fw-bold rounded-pill mx-2">
+          I ALREADY HAVE AN ACCOUNT
+        </Link>
+      </div>
+    );
+  }
 
   return (
-    <Row>
-      <Col md="3" className="pad">
-        <span className="hipster rounded" />
-      </Col>
-      <Col md="9">
-        <h1 className="display-4">
-          <Translate contentKey="home.title">Welcome, Java Hipster!</Translate>
-        </h1>
-        <p className="lead">
-          <Translate contentKey="home.subtitle">This is your homepage</Translate>
-        </p>
-        {account?.login ? (
-          <div>
-            <Alert color="success">
-              <Translate contentKey="home.logged.message" interpolate={{ username: account.login }}>
-                You are logged in as user {account.login}.
-              </Translate>
-            </Alert>
-          </div>
-        ) : (
-          <div>
-            <Alert color="warning">
-              <Translate contentKey="global.messages.info.authenticated.prefix">If you want to </Translate>
+    <div className="home-container">
+      <Container>
+        <Row className="justify-content-center">
+          <Col md="8" lg="6">
+            <div className="skill-tree text-center mt-4">
+              {skills.map((skill, index) => (
+                <div key={skill.id} className="skill-unit mb-5">
+                  <div className="skill-icon-wrapper mx-auto mb-3 position-relative">
+                    <div
+                      className="skill-icon d-flex align-items-center justify-content-center rounded-circle mx-auto"
+                      style={{
+                        backgroundColor: skill.color || '#58CC02',
+                        width: '100px',
+                        height: '100px',
+                        cursor: 'pointer',
+                        boxShadow: '0 8px 0 rgba(0,0,0,0.2)',
+                      }}
+                    >
+                      <FontAwesomeIcon icon={faStar} size="3x" color="white" />
+                    </div>
+                  </div>
+                  <h3 className="fw-bold text-secondary">{skill.title}</h3>
+                  <Link to={`/learning/${skill.id}`} className="btn btn-primary btn-lg rounded-pill px-4 mt-2">
+                    START
+                  </Link>
+                </div>
+              ))}
 
-              <Link to="/login" className="alert-link">
-                <Translate contentKey="global.messages.info.authenticated.link"> sign in</Translate>
-              </Link>
-              <Translate contentKey="global.messages.info.authenticated.suffix">
-                , you can try the default accounts:
-                <br />- Administrator (login=&quot;admin&quot; and password=&quot;admin&quot;)
-                <br />- User (login=&quot;user&quot; and password=&quot;user&quot;).
-              </Translate>
-            </Alert>
-
-            <Alert color="warning">
-              <Translate contentKey="global.messages.info.register.noaccount">You do not have an account yet?</Translate>&nbsp;
-              <Link to="/account/register" className="alert-link">
-                <Translate contentKey="global.messages.info.register.link">Register a new account</Translate>
-              </Link>
-            </Alert>
-          </div>
-        )}
-        <p>
-          <Translate contentKey="home.question">If you have any question on JHipster:</Translate>
-        </p>
-
-        <ul>
-          <li>
-            <a href="https://www.jhipster.tech/" target="_blank" rel="noopener noreferrer">
-              <Translate contentKey="home.link.homepage">JHipster homepage</Translate>
-            </a>
-          </li>
-          <li>
-            <a href="https://stackoverflow.com/tags/jhipster/info" target="_blank" rel="noopener noreferrer">
-              <Translate contentKey="home.link.stackoverflow">JHipster on Stack Overflow</Translate>
-            </a>
-          </li>
-          <li>
-            <a href="https://github.com/jhipster/generator-jhipster/issues?state=open" target="_blank" rel="noopener noreferrer">
-              <Translate contentKey="home.link.bugtracker">JHipster bug tracker</Translate>
-            </a>
-          </li>
-          <li>
-            <a href="https://gitter.im/jhipster/generator-jhipster" target="_blank" rel="noopener noreferrer">
-              <Translate contentKey="home.link.chat">JHipster public chat room</Translate>
-            </a>
-          </li>
-          <li>
-            <a href="https://twitter.com/jhipster" target="_blank" rel="noopener noreferrer">
-              <Translate contentKey="home.link.follow">follow @jhipster on Twitter</Translate>
-            </a>
-          </li>
-        </ul>
-
-        <p>
-          <Translate contentKey="home.like">If you like JHipster, do not forget to give us a star on</Translate>{' '}
-          <a href="https://github.com/jhipster/generator-jhipster" target="_blank" rel="noopener noreferrer">
-            GitHub
-          </a>
-          !
-        </p>
-      </Col>
-    </Row>
+              {skills.length === 0 && !loading && (
+                <div className="text-center">
+                  <p>No skills found. Please seed data.</p>
+                </div>
+              )}
+            </div>
+          </Col>
+        </Row>
+      </Container>
+    </div>
   );
 };
 

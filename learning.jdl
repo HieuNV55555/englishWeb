@@ -1,0 +1,71 @@
+
+application {
+  config {
+    baseName webDemo
+    applicationType monolith
+    packageName com.mycompany.myapp
+    authenticationType jwt
+    prodDatabaseType mariadb
+    clientFramework react
+  }
+  entities *
+}
+
+entity Course {
+  title String required
+  description String
+  level String
+  language String
+}
+
+entity Skill {
+  title String required
+  description String
+  icon String /** Icon name or URL */
+  color String /** Hex color code */
+}
+
+entity Lesson {
+  title String required
+  order Integer required
+}
+
+enum QuestionType {
+  MULTIPLE_CHOICE,
+  TRANSLATE,
+  LISTENING
+}
+
+entity Question {
+  text String required
+  type QuestionType required
+  audioUrl String
+  correctAnswer String /** For translation or simple check */
+}
+
+entity Option {
+  text String required
+  isCorrect Boolean required
+}
+
+entity StudentProgress {
+  isCompleted Boolean
+  score Integer
+  completedAt Instant
+}
+
+relationship OneToMany {
+  Course{skills} to Skill{course}
+  Skill{lessons} to Lesson{skill}
+  Lesson{questions} to Question{lesson}
+  Question{options} to Option{question}
+}
+
+relationship ManyToOne {
+  StudentProgress{user(login)} to User with builtInEntity
+  StudentProgress{lesson} to Lesson
+}
+
+paginate Course, Skill, Lesson, Question with pagination
+filter Course, Skill, Lesson, Question, Option
+service all with serviceClass

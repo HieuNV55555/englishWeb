@@ -50,6 +50,16 @@ public class CacheConfiguration {
             createCache(cm, com.mycompany.myapp.domain.User.class.getName());
             createCache(cm, com.mycompany.myapp.domain.Authority.class.getName());
             createCache(cm, com.mycompany.myapp.domain.User.class.getName() + ".authorities");
+            createCache(cm, com.mycompany.myapp.domain.Course.class.getName());
+            createCache(cm, com.mycompany.myapp.domain.Course.class.getName() + ".skills");
+            createCache(cm, com.mycompany.myapp.domain.Skill.class.getName());
+            createCache(cm, com.mycompany.myapp.domain.Skill.class.getName() + ".lessons");
+            createCache(cm, com.mycompany.myapp.domain.Lesson.class.getName());
+            createCache(cm, com.mycompany.myapp.domain.Lesson.class.getName() + ".questions");
+            createCache(cm, com.mycompany.myapp.domain.Question.class.getName());
+            createCache(cm, com.mycompany.myapp.domain.Question.class.getName() + ".options");
+            createCache(cm, com.mycompany.myapp.domain.Option.class.getName());
+            createCache(cm, com.mycompany.myapp.domain.StudentProgress.class.getName());
             // jhipster-needle-ehcache-add-entry
         };
     }

@@ -1,0 +1,49 @@
+{
+  "annotations": {
+    "changelogDate": "20251129113845"
+  },
+  "applications": ["webDemo"],
+  "fields": [
+    {
+      "fieldName": "text",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "type",
+      "fieldType": "QuestionType",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "MULTIPLE_CHOICE,TRANSLATE,LISTENING"
+    },
+    {
+      "fieldName": "audioUrl",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "For translation or simple check",
+      "fieldName": "correctAnswer",
+      "fieldType": "String"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "Question",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "option",
+      "otherEntityRelationshipName": "question",
+      "relationshipName": "options",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "lesson",
+      "otherEntityRelationshipName": "questions",
+      "relationshipName": "lesson",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

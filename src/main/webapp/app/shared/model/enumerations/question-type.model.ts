@@ -1,0 +1,7 @@
+export enum QuestionType {
+  MULTIPLE_CHOICE = 'MULTIPLE_CHOICE',
+
+  TRANSLATE = 'TRANSLATE',
+
+  LISTENING = 'LISTENING',
+}

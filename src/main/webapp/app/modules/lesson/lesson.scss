@@ -1,0 +1,32 @@
+.lesson-container {
+  min-height: 100vh;
+  padding-bottom: 100px; /* Space for fixed footer */
+}
+
+.option-card {
+  transition: all 0.2s;
+  border-radius: 15px;
+
+  &:hover {
+    background-color: #f7f7f7;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+
+  &.selected {
+    background-color: #ddf4ff;
+    border-color: #1cb0f6;
+  }
+}
+
+.feedback-footer {
+  transition: background-color 0.3s;
+
+  .bg-success-light {
+    background-color: #d7ffb8;
+  }
+
+  .bg-danger-light {
+    background-color: #ffdfe0;
+  }
+}

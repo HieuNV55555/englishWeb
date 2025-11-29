@@ -151,3 +151,13 @@ Desktop.ini
 ######################
 coverage/
 .nyc_output/
+
+######################
+# Temporary Scripts & Logs
+######################
+clean_seed.js
+check_data.js
+seed_v2.js
+list_skills.js
+seed_data.js
+seed_log*.txt

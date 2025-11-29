@@ -1,0 +1,10 @@
+{
+  "webDemoApp": {
+    "QuestionType": {
+      "null": "",
+      "MULTIPLE_CHOICE": "MULTIPLE_CHOICE",
+      "TRANSLATE": "TRANSLATE",
+      "LISTENING": "LISTENING"
+    }
+  }
+}

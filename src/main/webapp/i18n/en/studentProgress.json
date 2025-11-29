@@ -1,0 +1,28 @@
+{
+  "webDemoApp": {
+    "studentProgress": {
+      "home": {
+        "title": "Student Progresses",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Student Progress",
+        "createOrEditLabel": "Create or edit a Student Progress",
+        "notFound": "No Student Progresses found"
+      },
+      "created": "A new Student Progress is created with identifier {{ param }}",
+      "updated": "A Student Progress is updated with identifier {{ param }}",
+      "deleted": "A Student Progress is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Student Progress {{ id }}?"
+      },
+      "detail": {
+        "title": "Student Progress"
+      },
+      "id": "ID",
+      "isCompleted": "Is Completed",
+      "score": "Score",
+      "completedAt": "Completed At",
+      "user": "User",
+      "lesson": "Lesson"
+    }
+  }
+}
