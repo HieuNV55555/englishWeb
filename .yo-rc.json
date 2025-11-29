@@ -1,0 +1,33 @@
+{
+  "generator-jhipster": {
+    "applicationType": "monolith",
+    "authenticationType": "jwt",
+    "baseName": "webDemo",
+    "buildTool": "maven",
+    "cacheProvider": "ehcache",
+    "clientFramework": "react",
+    "clientTestFrameworks": [],
+    "clientTheme": "none",
+    "creationTimestamp": 1764403650733,
+    "databaseType": "sql",
+    "devDatabaseType": "mariadb",
+    "enableHibernateCache": true,
+    "enableTranslation": true,
+    "entities": [],
+    "feignClient": null,
+    "jhipsterVersion": "8.11.0",
+    "jwtSecretKey": "MTFkOTA1MDUzNGRlYTE0ZWVmNzM3YzYyNzViN2JkNDlmMzllOWM3ZjBhNDQzMDUyOTMzNWZhZjk2MTJhOWIyYzZiNTI3Yzg2NWU0NDA1NmM4OTE3MzJjNWU5NTkzYmRjNzIyYTIyY2I1MDRiMGZmMjU5ZDM0NjQ0N2UzMTZkYTY=",
+    "languages": ["en"],
+    "microfrontend": null,
+    "microfrontends": [],
+    "nativeLanguage": "en",
+    "packageName": "com.mycompany.myapp",
+    "prodDatabaseType": "mariadb",
+    "reactive": false,
+    "serverPort": null,
+    "serviceDiscoveryType": null,
+    "syncUserWithIdp": null,
+    "testFrameworks": [],
+    "withAdminUi": true
+  }
+}
